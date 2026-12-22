@@ -1,6 +1,6 @@
 # @NAME@
 
-WE-Proton 是基于 GE-Proton 和 DW-Proton 的个人 Proton：以 GE-Proton（`@GE@`）为底，合入 DW-Proton（`@DW@`）的补丁，再补几个 Wine 和 vkd3d-proton 的 bug。**它不是 GE-Proton，也不是 DW-Proton**，遇到问题不要去那两边报告。
+WE-Proton 是基于 GE-Proton 和 DW-Proton 的个人 Proton：以 GE-Proton（`@GE@`）为底，合入 DW-Proton（`@DW@`，另从 `dwproton-11.0-20` 单独挑了两个）的补丁，再补几个 Wine 和 vkd3d-proton 的 bug。**它不是 GE-Proton，也不是 DW-Proton**，遇到问题不要去那两边报告。
 
 这是完整构建（`make redist`），不是在别人的发布包上替换文件。DW-Proton 的补丁怎么挑的、丢了哪些，见源码仓库的 `we/ge-dw-merge.md`。
 
@@ -42,6 +42,12 @@ WE-Proton 是基于 GE-Proton 和 DW-Proton 的个人 Proton：以 GE-Proton（`
 | wine 0066–0069 | 叠在游戏画面上的半透明对话框（如发行商 SDK 的协议、登录框）不显示，游戏看起来是黑屏卡住（临时补丁，上游修复后会换掉） |
 | wine 0070 | 提供 `route print` 的 IPv4 活动路由查询，修复程序调用 `route print 0.0.0.0` 获取默认网关时找不到命令的问题 |
 | wine 0071 | 在进程里挂钩了 `GetAddrInfoW` 的程序（如 YY 语音）运行一段时间后闪退：WinHTTP 解析域名时传给 `GetAddrInfoW` 的结果指针没有初始化，挂钩把栈上的残留值当成已有的地址列表往后接，写坏内存 |
+| wine 0072 | 用 RPC 和自己的后台进程通信的程序（如中国移动智能加速器），后台进程崩溃重启后一直连不上，要重启整个程序 |
+| wine 0073 | 长时间运行、频繁打开文件时 wineserver 占用的内存一直增长 |
+| wine 0074 | 用内置 wintun 的 TUN 模式加速器、VPN，多线程收发时跑一会儿就断流，或者崩溃 |
+| wine 0075 | 加速器用网卡的 IP 地址指定直连流量的出口时不生效，直连流量又绕回隧道 |
+| wine 0076 | 让系统分配缓冲区来查 DNS 服务器列表的程序拿不到结果，或者崩溃 |
+| wine 0077 | 按 UDP 端口查所属程序的软件缺少系统函数 |
 | protonfixes 0051 | 前缀里已有程序在运行时，启动器用 `proton run` 再启动的游戏拿不到 protonfixes 的修正（例如绕开游戏自带的启动器），窗口可能出不来；启动器设 `PROTONFIXES_RUN_VERB=1` 后照常执行 |
 | vkd3d-proton 0001 | 部分 D3D12 着色器被翻译成非法的 SPIR-V，AMD 显卡（Mesa RADV）上直接崩溃 |
 
